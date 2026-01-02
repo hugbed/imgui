@@ -19,7 +19,15 @@ layout(location = 0) out struct {
 
 void main()
 {
+// RE_BEGIN()    
+#if 0
+// RE_END()
     Out.Color = aColor;
+// RE_BEGIN()
+#else
+    Out.Color = vec4(pow(aColor.rgb, vec3(2.2)), aColor.a);
+#endif
+// RE_END()
     Out.UV = aUV;
     gl_Position = vec4(aPos * pc.uScale + pc.uTranslate, 0, 1);
 }
